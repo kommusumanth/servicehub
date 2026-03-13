@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 style="text-align:center;margin-top:40px;">Admin Dashboard</h1>
+
+<div id="bookings"></div>
+
+<script>
+
+fetch("http://localhost:8080/booking")
+.then(res=>res.json())
+.then(data=>{
+
+let container=document.getElementById("bookings")
+
+data.forEach(b=>{
+
+let card=`
+<div class="worker-card">
+
+<h3>${b.name}</h3>
+
+<p>Service: ${b.service}</p>
+
+<p>Phone: ${b.phone}</p>
+
+<p>Address: ${b.address}</p>
+
+<p>Date: ${b.date}</p>
+
+</div>
+`
+
+container.innerHTML+=card
+
+})
+
+})
+
+</script>
+
+</body>
+
+</html>

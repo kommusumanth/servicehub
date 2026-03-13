@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ServiceHub Workers</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+.workers-section{
+padding:60px;
+text-align:center;
+}
+
+#searchInput{
+padding:12px;
+border-radius:10px;
+border:none;
+width:260px;
+margin-top:20px;
+}
+
+.filter-buttons{
+margin-top:20px;
+}
+
+.filter-buttons button{
+padding:10px 20px;
+margin:5px;
+border:none;
+background:#ffd700;
+border-radius:20px;
+cursor:pointer;
+}
+
+.workers-container{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+justify-content:center;
+margin-top:40px;
+}
+
+.worker-card{
+background:white;
+color:black;
+padding:25px;
+width:250px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+transition:0.4s;
+animation:fadeUp 0.8s ease;
+}
+
+.worker-card:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+.worker-card img{
+width:80px;
+height:80px;
+border-radius:50%;
+margin-bottom:10px;
+}
+
+.stars{
+color:gold;
+margin-bottom:10px;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">ServiceHub</h2>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="workers.html">Workers</a></li>
+<li><a href="register.html">Register Worker</a></li>
+</ul>
+
+</nav>
+
+
+<section class="workers-section">
+
+<h1>Find Trusted Workers</h1>
+
+<input type="text" id="searchInput" placeholder="Search worker..." onkeyup="searchWorkers()">
+
+
+<div class="filter-buttons">
+
+<button onclick="filterWorkers('all')">All</button>
+<button onclick="filterWorkers('Electrician')">Electrician</button>
+<button onclick="filterWorkers('Plumber')">Plumber</button>
+<button onclick="filterWorkers('Cleaner')">Cleaner</button>
+<button onclick="filterWorkers('Mechanic')">Mechanic</button>
+
+</div>
+
+
+<div class="workers-container" id="workersList"></div>
+
+</section>
+
+
+<footer>
+<p>© 2026 Hyderabad Service Hub</p>
+</footer>
+
+
+<script>
+
+let allWorkers=[]
+
+fetch("http://localhost:8080/workers")
+.then(res=>res.json())
+.then(data=>{
+allWorkers=data
+displayWorkers(data)
+})
+
+function displayWorkers(workers){
+
+let container=document.getElementById("workersList")
+container.innerHTML=""
+
+workers.forEach(worker=>{
+
+let card=`
+<div class="worker-card" data-service="${worker.service}">
+
+<img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png">
+
+<h3>${worker.name}</h3>
+
+<div class="stars">
+<i class="fa fa-star"></i>
+<i class="fa fa-star"></i>
+<i class="fa fa-star"></i>
+<i class="fa fa-star"></i>
+<i class="fa fa-star-half"></i>
+</div>
+
+<p><b>Service:</b> ${worker.service}</p>
+
+<p><b>Location:</b> ${worker.location}</p>
+
+<p><b>Experience:</b> ${worker.experience} years</p>
+
+<a href="booking.html">
+<button class="btn">Book Worker</button>
+</a>
+
+</div>
+`
+
+container.innerHTML+=card
+
+})
+
+}
+
+function searchWorkers(){
+
+let text=document.getElementById("searchInput").value.toLowerCase()
+
+let filtered=allWorkers.filter(w=>
+w.name.toLowerCase().includes(text) ||
+w.service.toLowerCase().includes(text) ||
+w.location.toLowerCase().includes(text)
+)
+
+displayWorkers(filtered)
+
+}
+
+function filterWorkers(service){
+
+if(service==="all"){
+displayWorkers(allWorkers)
+return
+}
+
+let filtered=allWorkers.filter(w=>w.service===service)
+
+displayWorkers(filtered)
+
+}
+
+</script>
+
+</body>
+</html>

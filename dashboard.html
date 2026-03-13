@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Worker Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 style="text-align:center;margin-top:30px;">Worker Dashboard</h1>
+
+<div class="stats">
+
+<div class="stat-card">
+<h2 id="totalBookings">0</h2>
+<p>Total</p>
+</div>
+
+<div class="stat-card">
+<h2 id="pendingBookings">0</h2>
+<p>Pending</p>
+</div>
+
+<div class="stat-card">
+<h2 id="acceptedBookings">0</h2>
+<p>Accepted</p>
+</div>
+
+<div class="stat-card">
+<h2 id="rejectedBookings">0</h2>
+<p>Rejected</p>
+</div>
+
+</div>
+
+<div id="bookings" class="workers-container"></div>
+
+<script>
+
+fetch("http://localhost:8080/booking")
+.then(res=>res.json())
+.then(data=>{
+
+let container=document.getElementById("bookings")
+
+let pending=0
+let accepted=0
+let rejected=0
+
+data.forEach(b=>{
+
+if(b.status==="PENDING") pending++
+if(b.status==="ACCEPTED") accepted++
+if(b.status==="REJECTED") rejected++
+
+let color="orange"
+
+if(b.status==="ACCEPTED") color="green"
+if(b.status==="REJECTED") color="red"
+
+let card=`
+
+<div class="worker-card">
+
+<h3>${b.name}</h3>
+
+<p><b>Service:</b> ${b.service}</p>
+
+<p><b>Phone:</b> ${b.phone}</p>
+
+<p><b>Address:</b> ${b.address}</p>
+
+<p><b>Date:</b> ${b.date}</p>
+
+<p style="color:${color}">
+Status: ${b.status}
+</p>
+
+</div>
+`
+
+container.innerHTML+=card
+
+})
+
+document.getElementById("totalBookings").innerText=data.length
+document.getElementById("pendingBookings").innerText=pending
+document.getElementById("acceptedBookings").innerText=accepted
+document.getElementById("rejectedBookings").innerText=rejected
+
+})
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Worker Registration</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.register-section{
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:60px;
+}
+
+.register-form{
+background:white;
+color:black;
+padding:35px;
+border-radius:12px;
+display:flex;
+flex-direction:column;
+gap:12px;
+width:320px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.register-form input,
+.register-form select{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.nav-right{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">ServiceHub</h2>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+</ul>
+
+<div class="nav-right">
+
+<select id="languageSwitcher">
+<option value="en">English</option>
+<option value="te">తెలుగు</option>
+<option value="hi">हिन्दी</option>
+</select>
+
+<a href="map.html">
+<button class="btn">Find Workers</button>
+</a>
+
+</div>
+
+</nav>
+
+
+<section class="register-section">
+
+<h1>Worker Registration</h1>
+
+<form class="register-form">
+
+<label>Name</label>
+<input type="text" onfocus="speak('name')">
+
+<label>Phone</label>
+<input type="text" maxlength="10" onfocus="speak('phone')">
+
+<label>Service</label>
+
+<select>
+<option>Electrician</option>
+<option>Plumber</option>
+<option>Cleaner</option>
+<option>Mechanic</option>
+</select>
+
+<label>Experience</label>
+<input type="number" onfocus="speak('experience')">
+
+<label>Location</label>
+<input type="text" onfocus="speak('location')">
+
+<input type="hidden" id="locationData">
+
+<button class="btn">Register</button>
+
+</form>
+
+</section>
+
+
+<script>
+
+/* ---------- Voice Function ---------- */
+
+function speak(field){
+
+let lang=document.getElementById("languageSwitcher").value
+
+let text=""
+
+if(field==="name"){
+text = lang==="te" ? "మీ పేరు నమోదు చేయండి" :
+       lang==="hi" ? "अपना नाम दर्ज करें" :
+       "Enter your name"
+}
+
+if(field==="phone"){
+text = lang==="te" ? "మీ పది అంకెల మొబైల్ నంబర్ నమోదు చేయండి" :
+       lang==="hi" ? "अपना दस अंकों का मोबाइल नंबर दर्ज करें" :
+       "Enter your ten digit mobile number"
+}
+
+if(field==="experience"){
+text = lang==="te" ? "మీ అనుభవ సంవత్సరాలు నమోదు చేయండి" :
+       lang==="hi" ? "अपने अनुभव के वर्ष दर्ज करें" :
+       "Enter your experience"
+}
+
+if(field==="location"){
+text = lang==="te" ? "మీ స్థలాన్ని నమోదు చేయండి" :
+       lang==="hi" ? "अपना स्थान दर्ज करें" :
+       "Enter your location"
+}
+
+let speech=new SpeechSynthesisUtterance(text)
+
+speech.lang = lang==="te" ? "te-IN" :
+              lang==="hi" ? "hi-IN" :
+              "en-US"
+
+window.speechSynthesis.speak(speech)
+
+}
+
+
+/* ---------- Location Detection ---------- */
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let latitude=position.coords.latitude
+let longitude=position.coords.longitude
+
+document.getElementById("locationData").value=latitude+","+longitude
+
+})
+
+
+/* ---------- Form Validation ---------- */
+
+document.querySelector(".register-form").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let name=document.querySelectorAll("input")[0].value.trim()
+let phone=document.querySelectorAll("input")[1].value.trim()
+let experience=document.querySelectorAll("input")[2].value.trim()
+let location=document.querySelectorAll("input")[3].value.trim()
+let service=document.querySelector("select").value
+
+if(name=="" || phone=="" || experience=="" || location==""){
+alert("Please enter all fields")
+return
+}
+
+let phonePattern=/^[0-9]{10}$/
+
+if(!phonePattern.test(phone)){
+alert("Enter a valid 10 digit mobile number")
+return
+}
+
+let worker={
+name:name,
+phone:phone,
+service:service,
+experience:experience,
+location:location
+}
+
+fetch("http://localhost:8080/workers",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(worker)
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Worker Registered Successfully")
+})
+
+})
+
+</script>
+
+</body>
+
+</html>

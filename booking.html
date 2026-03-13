@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Book Service</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.booking-form{
+background:white;
+color:black;
+padding:40px;
+border-radius:15px;
+display:flex;
+flex-direction:column;
+gap:12px;
+width:320px;
+animation:fadeUp 1s ease;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.booking-form input,
+.booking-form select{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<h2 class="logo">ServiceHub</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+</ul>
+</nav>
+
+<section class="booking-section">
+
+<h1>Book Service</h1>
+
+<form class="booking-form">
+
+<label>Name</label>
+<input type="text">
+
+<label>Phone</label>
+<input type="text">
+
+<label>Address</label>
+<input type="text">
+
+<label>Service</label>
+
+<select>
+<option>Electrician</option>
+<option>Plumber</option>
+<option>Cleaner</option>
+<option>Mechanic</option>
+</select>
+
+<label>Date</label>
+<input type="date">
+
+<button class="btn">Confirm Booking</button>
+
+</form>
+
+</section>
+
+<script>
+document.querySelector(".booking-form").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let name=document.querySelectorAll("input")[0].value.trim()
+let phone=document.querySelectorAll("input")[1].value.trim()
+let address=document.querySelectorAll("input")[2].value.trim()
+let date=document.querySelector("input[type=date]").value
+let service=document.querySelector("select").value
+
+if(name=="" || phone=="" || address=="" || date==""){
+alert("Please enter all fields")
+return
+}
+
+let phonePattern=/^[0-9]{10}$/
+
+if(!phonePattern.test(phone)){
+alert("Enter a valid 10 digit mobile number")
+return
+}
+
+let booking={
+name:name,
+phone:phone,
+address:address,
+service:service,
+date:date
+}
+
+fetch("http://localhost:8080/booking",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(booking)
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Booking Confirmed")
+})
+
+})
+</script>
+
+</body>
+</html>

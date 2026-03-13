@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ServiceHub</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">ServiceHub</h2>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="workers.html">Workers</a></li>
+<li><a href="register.html">Register Worker</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+</ul>
+
+<button onclick="toggleTheme()" class="btn">🌙</button>
+
+</nav>
+
+<section class="hero">
+
+<h1>Find Trusted Home Services</h1>
+
+<p>Electricians • Plumbers • Cleaners • Mechanics</p>
+
+<a href="workers.html">
+<button class="btn">Explore Workers</button>
+</a>
+
+<a href="map.html">
+<button class="btn">Find Nearby</button>
+</a>
+
+</section>
+
+
+<section class="ai-section">
+
+<h2>Describe Your Problem</h2>
+
+<input type="text" id="aiInput" placeholder="Example: fan not working">
+
+<button onclick="recommendService()">Find Service</button>
+
+<p id="aiResult"></p>
+
+</section>
+
+
+<section class="services">
+
+<h2>Popular Services</h2>
+
+<div class="service-container">
+
+<div class="card">
+<h3>Electrician</h3>
+<p>Fan, lights, switch repair</p>
+</div>
+
+<div class="card">
+<h3>Plumber</h3>
+<p>Water leakage repair</p>
+</div>
+
+<div class="card">
+<h3>Cleaner</h3>
+<p>Home deep cleaning</p>
+</div>
+
+<div class="card">
+<h3>Mechanic</h3>
+<p>Vehicle repair</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 ServiceHub</p>
+</footer>
+
+<script src="script.js"></script>
+<div class="chat-btn" onclick="openHelp()">💬</div>
+
+</body>
+</html>

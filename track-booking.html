@@ -1,0 +1,36 @@
+<h1>Booking Status</h1>
+
+<div id="status"></div>
+
+<script>
+
+let phone = prompt("Enter your mobile number")
+
+fetch("http://localhost:8080/booking")
+.then(res=>res.json())
+.then(data=>{
+
+let booking=data.find(b=>b.phone===phone)
+
+if(!booking){
+
+document.getElementById("status").innerHTML="No booking found"
+
+return
+}
+
+let color="orange"
+
+if(booking.status==="ACCEPTED") color="green"
+if(booking.status==="REJECTED") color="red"
+
+document.getElementById("status").innerHTML=`
+
+<h2>Service: ${booking.service}</h2>
+<h2 style="color:${color}">Status: ${booking.status}</h2>
+
+`
+
+})
+
+</script>

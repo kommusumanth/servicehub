@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Worker Profile</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<section class="workers-section">
+
+<h1>Worker Profile</h1>
+
+<div id="profile"></div>
+
+</section>
+
+<script>
+
+let params=new URLSearchParams(window.location.search)
+
+let name=params.get("name")
+let service=params.get("service")
+let location=params.get("location")
+let experience=params.get("experience")
+
+document.getElementById("profile").innerHTML=`
+
+<div class="worker-card">
+
+<h2>${name}</h2>
+
+<p><b>Service:</b> ${service}</p>
+
+<p><b>Location:</b> ${location}</p>
+
+<p><b>Experience:</b> ${experience} years</p>
+
+<a href="booking.html">
+<button class="btn">Book Now</button>
+</a>
+
+</div>
+
+`
+
+</script>
+
+</body>
+
+</html>
